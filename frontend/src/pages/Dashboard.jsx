@@ -8,6 +8,7 @@ import {
   TrendingDown, TrendingUp, AlertCircle, ShoppingCart, 
   ExternalLink, Bell, CheckCircle2, MinusCircle, Check, BrainCircuit, Activity
 } from 'lucide-react';
+import API_BASE_URL from '../api';
 
 
 
@@ -28,12 +29,12 @@ export default function Dashboard() {
     const fetchData = async () => {
       try {
         // Fetch Product Info
-        const prodRes = await fetch(`http://127.0.0.1:5001/get-product/${productId}`);
+        const prodRes = await fetch(`${API_BASE_URL}/get-product/${productId}`);
         const prodData = await prodRes.json();
         setProduct(prodData);
 
         // Fetch Prediction
-        const predRes = await fetch(`http://127.0.0.1:5001/predict-price/${productId}`);
+        const predRes = await fetch(`${API_BASE_URL}/predict-price/${productId}`);
         const predData = await predRes.json();
         
         if (predData.success) {
