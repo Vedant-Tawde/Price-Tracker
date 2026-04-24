@@ -18,6 +18,10 @@ PRODUCTS = {}
 PRICE_HISTORY = []
 ALERTS = []
 
+@app.route('/')
+def home():
+    return jsonify({"status": "online", "message": "Price Tracker API is running"})
+
 @app.route('/add-product', methods=['POST'])
 def add_product():
     data = request.json
